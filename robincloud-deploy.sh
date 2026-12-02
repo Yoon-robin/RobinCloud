@@ -29,7 +29,7 @@
 # container picks up.
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")" && pwd)"
-IMAGE=robincloud:34.0.5
+IMAGE=robincloud:34.0.6
 STATE=${ROBINCLOUD_DEPLOY_STATE:-/var/lib/robincloud-deploy/state}
 MAINT_LOCK=${ROBIN_MAINT_LOCK:-/run/lock/robin-maint.lock}
 mode=auto

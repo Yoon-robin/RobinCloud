@@ -318,11 +318,6 @@
       <code><![CDATA[getL10N]]></code>
     </DeprecatedMethod>
   </file>
-  <file src="apps/dav/lib/CalDAV/Outbox.php">
-    <DeprecatedMethod>
-      <code><![CDATA[getAppValue]]></code>
-    </DeprecatedMethod>
-  </file>
   <file src="apps/dav/lib/CalDAV/Plugin.php">
     <ImplementedReturnTypeMismatch>
       <code><![CDATA[string|null]]></code>
@@ -1059,8 +1054,6 @@
     <DeprecatedMethod>
       <code><![CDATA[dispatch]]></code>
       <code><![CDATA[dispatch]]></code>
-      <code><![CDATA[getAppValue]]></code>
-      <code><![CDATA[getAppValue]]></code>
       <code><![CDATA[getL10N]]></code>
       <code><![CDATA[getL10N]]></code>
       <code><![CDATA[getUserFolder]]></code>
@@ -3896,14 +3889,7 @@
     <FalsableReturnStatement>
       <code><![CDATA[$firstBlock]]></code>
     </FalsableReturnStatement>
-    <InvalidReturnStatement>
-      <code><![CDATA[$result]]></code>
-    </InvalidReturnStatement>
-    <InvalidReturnType>
-      <code><![CDATA[int]]></code>
-    </InvalidReturnType>
     <InvalidScalarArgument>
-      <code><![CDATA[$lastChunkPos]]></code>
       <code><![CDATA[$size]]></code>
     </InvalidScalarArgument>
   </file>
@@ -4250,8 +4236,13 @@
     </InvalidArgument>
   </file>
   <file src="lib/private/legacy/OC_Helper.php">
+    <InternalClass>
+      <code><![CDATA[new View('/' . $user->getUID() . '/files')]]></code>
+    </InternalClass>
     <InternalMethod>
       <code><![CDATA[getAbsolutePath]]></code>
+      <code><![CDATA[getFileInfo]]></code>
+      <code><![CDATA[new View('/' . $user->getUID() . '/files')]]></code>
     </InternalMethod>
   </file>
   <file src="lib/private/legacy/OC_User.php">

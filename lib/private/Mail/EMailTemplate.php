@@ -35,6 +35,8 @@ class EMailTemplate implements IEMailTemplate {
 	protected bool $footerAdded = false;
 	/** @var array<array{name: string, content: string, mimeType: string}> images to embed inline, referenced via cid: */
 	protected array $inlineImages = [];
+	/** absolute URL of the logo, if added to the body, will be replaced with cid: if logo is to be attached to the email */
+	private string $logoUrl = '';
 
 	/*
 	 * RobinCloud mail layout (2026-10-27). Nextcloud's version was a bare white
@@ -276,19 +278,42 @@ EOF;
 			$logoSizeDimensions = ' width="' . $width . '" height="' . $height . '"';
 		}
 
-		$logoImage = $this->themingDefaults->getLogoImage();
-		if ($logoImage !== null) {
-			// Embed the logo directly in the message instead of linking to it, so mail
-			// clients don't have to fetch it from the internet (some (e.g. gmail) block that).
-			$logoSrc = 'cid:logo';
-			$this->inlineImages[] = ['name' => 'logo'] + $logoImage;
-		} else {
-			$logoSrc = $this->urlGenerator->getAbsoluteURL($this->themingDefaults->getLogo(false));
-		}
-		$this->htmlBody .= vsprintf($this->header, ['#1a1a1a', $logoSrc, htmlspecialchars($this->themingDefaults->getName()), $logoSizeDimensions]);
+		$this->logoUrl = $this->urlGenerator->getAbsoluteURL($this->themingDefaults->getLogo(false));
+		$this->htmlBody .= vsprintf($this->header, ['#1a1a1a', $this->logoUrl, htmlspecialchars($this->themingDefaults->getName()), $logoSizeDimensions]);
 	}
 
 	/**
+	 * Renders the HTML email with the logo embedded instead of linked, so mail
+	 * clients don't have to fetch it from the internet (some (e.g. gmail) block that).
+	 *
+	 * The caller must attach the images returned by getInlineImages() afterwards.
+	 */
+	public function renderHtmlWithInlineImages(): string {
+		$html = $this->renderHtml();
+		$this->inlineImages = [];
+		if ($this->logoUrl === '') {
+			return $html;
+		}
+
+		$logoSrc = 'src="' . $this->logoUrl . '"';
+		$position = strpos($html, $logoSrc);
+		if ($position === false) {
+			return $html;
+		}
+
+		$logoImage = $this->themingDefaults->getLogoImage();
+		if ($logoImage === null) {
+			return $html;
+		}
+		$this->inlineImages[] = ['name' => 'logo'] + $logoImage;
+
+		return substr_replace($html, 'src="cid:logo"', $position, strlen($logoSrc));
+	}
+
+	/**
+	 * Images that must be embedded inline in the message, referenced via `cid:<name>` in the HTML body
+	 * returned by the last renderHtmlWithInlineImages() call
+	 *
 	 * @return array<array{name: string, content: string, mimeType: string}>
 	 */
 	public function getInlineImages(): array {

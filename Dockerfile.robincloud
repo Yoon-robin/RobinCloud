@@ -1,5 +1,5 @@
-# RobinCloud: Nextcloud 34.0.5 with the RobinCloud source (github.com/Yoon-robin/RobinCloud) laid over it.
-FROM nextcloud:34.0.5-apache
+# RobinCloud: Nextcloud 34.0.6 with the RobinCloud source (github.com/Yoon-robin/RobinCloud) laid over it.
+FROM nextcloud:34.0.6-apache
 # ffmpeg: thumbnails for videos (the Movie preview provider)
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ffmpeg \
