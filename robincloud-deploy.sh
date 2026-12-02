@@ -222,7 +222,7 @@ occ status --output=json 2>/dev/null | grep -q '"installed":true' && installed=y
 trap 'rm -rf "$tmp"; [ "$installed" = yes ] && occ maintenance:mode --off >/dev/null' EXIT
 
 if [ "$mode" = recreate ]; then
-  docker compose up -d robincloud cron >/dev/null
+  docker compose up -d --no-deps robincloud cron >/dev/null
 fi
 # -t keeps timestamps so later runs only copy what changed. .htaccess is held
 # back: the source copy lacks the pretty-URL rules, and without them /login and
