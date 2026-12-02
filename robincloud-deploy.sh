@@ -224,6 +224,9 @@ trap 'rm -rf "$tmp"; [ "$installed" = yes ] && occ maintenance:mode --off >/dev/
 if [ "$mode" = recreate ]; then
   docker compose up -d --no-deps robincloud cron >/dev/null
 fi
+# version.php is in /upgrade.exclude (the image's entrypoint copies it last,
+# for its own upgrade): copied here too, so a new Nextcloud version deployed
+# this way is one `occ upgrade` sees (34.0.6, 2026-12-03: it stayed 34.0.5).
 # -t keeps timestamps so later runs only copy what changed. .htaccess is held
 # back: the source copy lacks the pretty-URL rules, and without them /login and
 # /apps/... answer 404 until they are regenerated. It goes in last, swapped and
@@ -232,7 +235,9 @@ docker run --rm -v stack_robincloud:/var/www/html --entrypoint sh "$IMAGE" -c '
   rsync -rlDogt --chown www-data:www-data --delete --exclude-from=/upgrade.exclude \
     --exclude=/.htaccess --exclude=/.htaccess.robincloud-new /usr/src/nextcloud/ /var/www/html/ &&
   cp /usr/src/nextcloud/.htaccess /var/www/html/.htaccess.robincloud-new &&
-  chown www-data:www-data /var/www/html/.htaccess.robincloud-new'
+  chown www-data:www-data /var/www/html/.htaccess.robincloud-new &&
+  { cmp -s /usr/src/nextcloud/version.php /var/www/html/version.php ||
+    cp -p /usr/src/nextcloud/version.php /var/www/html/version.php; }'
 if [ "$installed" = yes ]; then
   docker compose exec -T -u www-data robincloud sh -c \
     'mv /var/www/html/.htaccess.robincloud-new /var/www/html/.htaccess && php occ maintenance:update:htaccess >/dev/null'
