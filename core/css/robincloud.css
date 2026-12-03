@@ -2619,3 +2619,91 @@ body .files-list__row-action-sharing-status:is(:hover, :focus-visible) .files-li
 		width: 38%;
 	}
 }
+
+/* ==== V6 (yoonrobin.xyz docs/brand.md, robin 2026-12-03 night: "neverlose모양은 좀 없애도될거같은데" →
+   of the drafts "A 판 + B 막대·레이더") ====
+   The dark theme is the PS2's own navy, as robin's other services are now: a deep navy page, panels a
+   step up in an ice line, the one accent ice blue, a filled button a deep blue under white words. Only
+   the faces and the accent move; the light theme, the amber and red, and the high-contrast text keep
+   theirs. Declared again in the same two places as the dark palette above (the OS setting, and a theme
+   picked in Settings > Appearance on <body>), after it. */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--rc-page: #030814; --rc-side: #040b1a;
+		--rc-background: #030814;
+		--rc-background-rgb: 3, 8, 20;
+		--rc-card: #081631;
+		--rc-card-rgb: 8, 22, 49;
+		--rc-raise: #0c1d3d;
+		--rc-sunk: #0d1b33;
+		--rc-switch-off: #020713;
+		--rc-switch-on: #2a6fd6; --rc-glow: rgb(111 208 255 / 45%); --rc-glow-icon: rgb(111 208 255 / 80%);
+		--rc-hover: #0f2347;
+		--rc-muted: #15305c;
+		--rc-muted-strong: #1d3a64;
+		--rc-foreground: #e4ecf8;
+		--rc-foreground-rgb: 228, 236, 248;
+		--rc-muted-foreground: #9fb0c8;
+		--rc-muted-foreground-rgb: 159, 176, 200;
+		--rc-faint: #8296b3;
+		--rc-border: #15294a;
+		--rc-border-window: #23406b;
+		--rc-input: #23406b;
+		--rc-input-hover: #2a4a78;
+		--rc-accent: #6fd0ff;
+		--rc-accent-rgb: 111, 208, 255;
+		--rc-accent-text: #6fd0ff;
+		--rc-accent-soft: rgb(111 208 255 / 14%);
+		--rc-ring: #6fd0ff;
+		--rc-primary: #2a6fd6;
+		--rc-primary-hover: #3a86ee;
+		--rc-green: #6fd0ff;
+		--rc-pop: #061024;
+		--rc-pop-rgb: 6, 16, 36;
+		--rc-pop-line: #1d3a64;
+		--rc-pop-hover: #0f2347;
+	}
+}
+
+body[data-theme-dark],
+body[data-theme-dark-highcontrast] {
+	--rc-page: #030814; --rc-side: #040b1a;
+	--rc-background: #030814;
+	--rc-background-rgb: 3, 8, 20;
+	--rc-card: #081631;
+	--rc-card-rgb: 8, 22, 49;
+	--rc-raise: #0c1d3d;
+	--rc-sunk: #0d1b33;
+	--rc-switch-off: #020713;
+	--rc-switch-on: #2a6fd6; --rc-glow: rgb(111 208 255 / 45%); --rc-glow-icon: rgb(111 208 255 / 80%);
+	--rc-hover: #0f2347;
+	--rc-muted: #15305c;
+	--rc-muted-strong: #1d3a64;
+	--rc-accent: #6fd0ff;
+	--rc-accent-rgb: 111, 208, 255;
+	--rc-accent-text: #6fd0ff;
+	--rc-accent-soft: rgb(111 208 255 / 14%);
+	--rc-ring: #6fd0ff;
+	--rc-primary: #2a6fd6;
+	--rc-primary-hover: #3a86ee;
+	--rc-green: #6fd0ff;
+	--rc-pop: #061024;
+	--rc-pop-rgb: 6, 16, 36;
+	--rc-pop-line: #1d3a64;
+	--rc-pop-hover: #0f2347;
+}
+
+body[data-theme-dark] {
+	--rc-foreground: #e4ecf8;
+	--rc-foreground-rgb: 228, 236, 248;
+	--rc-muted-foreground: #9fb0c8;
+	--rc-muted-foreground-rgb: 159, 176, 200;
+	--rc-faint: #8296b3;
+	--rc-border: #15294a;
+	--rc-border-window: #23406b;
+	--rc-input: #23406b;
+	--rc-input-hover: #2a4a78;
+}
+
+html:has(> body[data-theme-dark]),
+html:has(> body[data-theme-dark-highcontrast]) { background-color: #030814 !important; }
