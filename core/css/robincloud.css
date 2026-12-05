@@ -2707,3 +2707,26 @@ body[data-theme-dark] {
 
 html:has(> body[data-theme-dark]),
 html:has(> body[data-theme-dark-highcontrast]) { background-color: #030814 !important; }
+
+/* The sign-in, as RobinMail's and RobinPass's (2026-12-05; yoonrobin.xyz B-532 — ChatGPT, of the three
+   sign-ins, "셋이 제각각 … 같은 V6 값만 맞추고 인증 절차는 각자 그대로"): the card 380 across with 6px corners,
+   its fields and keys 42 high; in the dark theme the panels' navy in the ice line. Signing in itself is as
+   it was. */
+#body-login { --default-clickable-area: 42px; }
+#body-login .guest-box:not(footer):not(.wide) { width: min(380px, calc(100vw - 32px)); }
+#body-login :is(.guest-box:not(footer), .setup-form, #guest-content-vue) { border-radius: 6px !important; }
+#body-login :is(.button-vue, a.button, input[type='submit']) { border-radius: 4px !important; }
+@media (prefers-color-scheme: dark) {
+	#body-login:not([data-theme-light]) :is(.guest-box:not(footer), .setup-form, #guest-content-vue) {
+		--rc-card: #0b162b;
+		--rc-card-rgb: 11, 22, 43;
+		border-color: rgb(111 208 255 / 22%) !important;
+		box-shadow: inset 0 1px 0 rgb(200 235 255 / 10%) !important;
+	}
+}
+#body-login:is([data-theme-dark], [data-theme-dark-highcontrast]) :is(.guest-box:not(footer), .setup-form, #guest-content-vue) {
+	--rc-card: #0b162b;
+	--rc-card-rgb: 11, 22, 43;
+	border-color: rgb(111 208 255 / 22%) !important;
+	box-shadow: inset 0 1px 0 rgb(200 235 255 / 10%) !important;
+}
