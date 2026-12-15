@@ -2730,3 +2730,6 @@ html:has(> body[data-theme-dark-highcontrast]) { background-color: #030814 !impo
 	border-color: rgb(111 208 255 / 22%) !important;
 	box-shadow: inset 0 1px 0 rgb(200 235 255 / 10%) !important;
 }
+
+/* V6.1 (yoonrobin.xyz 2026-12-15): the login footer only repeated the "RobinCloud" name already above the card. */
+#body-login footer.guest-box { display: none !important; }
