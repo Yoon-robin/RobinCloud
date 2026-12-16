@@ -1,7 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 407 63" role="img" aria-label="RobinCloud">
-  <path fill="#588aff" d="M3 53V23a6 6 0 0 1 12 0v30a6 6 0 0 1-12 0Z"/>
-  <path fill="#9cc5ff" d="M3 47C3 29 15 16.5 30 16.5c4 0 7-.6 9-1.4 1.2-.5 2 .1 1.8 1.3C38.7 32 16 22 9.5 45Z"/>
-  <path fill="#78aaff" d="M3 47C6 31 20 29 34.8 27.1q1.2-.2.6 1C31 37 15 30 15 47v6a6 6 0 0 1-12 0Z"/>
+  <defs>
+    <linearGradient id="wing0" x1="100%" y1="0%" x2="45%" y2="100%">
+      <stop offset="0%" stop-color="#cfc2ff"/>
+      <stop offset="100%" stop-color="#a595f7"/>
+    </linearGradient>
+    <linearGradient id="wing1" x1="100%" y1="0%" x2="45%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#f2eeff"/>
+      <stop offset="100%" stop-color="#d3c9fc"/>
+    </linearGradient>
+    <linearGradient id="wing2" x1="100%" y1="0%" x2="45%" y2="100%">
+      <stop offset="0%" stop-color="#eee9ff"/>
+      <stop offset="50%" stop-color="#d0c4fb"/>
+      <stop offset="100%" stop-color="#ad9ef6"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#wing0)" d="M3 53V23a6 6 0 0 1 12 0v30a6 6 0 0 1-12 0Z"/>
+  <path fill="url(#wing1)" d="M3 47C3 29 15 16.5 30 16.5c4 0 7-.6 9-1.4 1.2-.5 2 .1 1.8 1.3C38.7 32 16 22 9.5 45Z"/>
+  <path fill="url(#wing2)" d="M3 47C6 31 20 29 34.8 27.1q1.2-.2.6 1C31 37 15 30 15 47v6a6 6 0 0 1-12 0Z"/>
   <g transform="translate(16 0)">
     <g stroke="#f5f5f7" stroke-width="12" fill="none" stroke-linecap="round">
       <circle cx="49" cy="38" r="15.5"/>
@@ -11,5 +27,5 @@
     <circle fill="#f5f5f7" cx="128" cy="7" r="6.5"/>
   </g>
 
-  <path transform="translate(206 0)" d="M42 15C28 1 6 11 6 31s22 30 36 16M55 8v35q0 10 9 10M105 38a15 15 0 1 0-30 0 15 15 0 1 0 30 0M117 23v17c0 18 27 18 27 0V23m0 15v15M187 8v45M187 38a15 15 0 1 0-30 0 15 15 0 1 0 30 0" fill="none" stroke="#a9c0ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(206 0)" d="M42 15C28 1 6 11 6 31s22 30 36 16M55 8v35q0 10 9 10M105 38a15 15 0 1 0-30 0 15 15 0 1 0 30 0M117 23v17c0 18 27 18 27 0V23m0 15v15M187 8v45M187 38a15 15 0 1 0-30 0 15 15 0 1 0 30 0" fill="none" stroke="#cdc0fb" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
