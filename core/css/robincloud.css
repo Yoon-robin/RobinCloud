@@ -95,16 +95,12 @@
 	--rc-pop-hover: rgb(53 102 232 / 10%);
 	--rc-pop-edge: 0 0 0 transparent;
 	--rc-menu-shadow: 0 8px 24px rgb(21 22 31 / 12%);
-	/* corners, the official menu's (V3.1): chips, small buttons, fields and
-	   buttons 6px, navigation rows 7px, cards and toasts 15px, menus,
-	   dialogs, the app window and the login card 16px. Only switches and
-	   status dots are round. */
-	--rc-radius: 7px;
-	--rc-radius-sm: 6px;
-	--rc-radius-row: 7px;
-	--rc-radius-card: 12px;
-	--rc-radius-pop: 12px;
-	--rc-radius-win: 14px;
+	--rc-radius: 14px;
+	--rc-radius-sm: 10px;
+	--rc-radius-row: 14px;
+	--rc-radius-card: 22px;
+	--rc-radius-pop: 22px;
+	--rc-radius-win: 32px;
 	--rc-ease: cubic-bezier(0.22, 1, 0.36, 1);
 	/* neverlose.cc motion tokens (brand V3.5) */
 	--rc-ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -130,7 +126,7 @@
 		--rc-sunk: #1c1e24;
 		--rc-switch-off: #030913;
 		--rc-switch-knob: #798895;
-		--rc-switch-on: #4b7dfe; --rc-glow: rgb(75 125 254 / 45%); --rc-glow-icon: rgb(75 125 254 / 80%);
+		--rc-switch-on: #8b78f8; --rc-glow: rgb(139 120 248 / 45%); --rc-glow-icon: rgb(139 120 248 / 80%);
 		--rc-hover: #15181b;
 		--rc-muted: #222629;
 		--rc-muted-strong: #2a2e32;
@@ -144,16 +140,16 @@
 		--rc-border-window: #26272d;
 		--rc-input: #26272d;
 		--rc-input-hover: #32343b;
-		--rc-accent: #4b7dfe;
+		--rc-accent: #8b78f8;
 		--rc-accent-rgb: 75, 125, 254;
-		--rc-accent-text: #4b7dfe;
-		--rc-accent-soft: rgb(75 125 254 / 14%);
-		--rc-ring: #4b7dfe;
+		--rc-accent-text: #8b78f8;
+		--rc-accent-soft: rgb(139 120 248 / 14%);
+		--rc-ring: #8b78f8;
 		--rc-primary: #3d6af0;
 		--rc-primary-foreground: #ffffff;
-		--rc-primary-hover: #4b7dfe;
+		--rc-primary-hover: #8b78f8;
 		--rc-amber: #c27463;
-		--rc-green: #4b7dfe;
+		--rc-green: #8b78f8;
 		--rc-amber-rgb: 194, 116, 99;
 		--rc-amber-text: #c27463;
 		--rc-amber-surface: #241a18;
@@ -241,7 +237,7 @@ body[data-theme-dark-highcontrast] {
 	--rc-sunk: #1c1e24;
 	--rc-switch-off: #030913;
 	--rc-switch-knob: #798895;
-	--rc-switch-on: #4b7dfe; --rc-glow: rgb(75 125 254 / 45%); --rc-glow-icon: rgb(75 125 254 / 80%);
+	--rc-switch-on: #8b78f8; --rc-glow: rgb(139 120 248 / 45%); --rc-glow-icon: rgb(139 120 248 / 80%);
 	--rc-hover: #15181b;
 	--rc-muted: #222629;
 	--rc-muted-strong: #2a2e32;
@@ -255,16 +251,16 @@ body[data-theme-dark-highcontrast] {
 	--rc-border-window: #26272d;
 	--rc-input: #26272d;
 	--rc-input-hover: #32343b;
-	--rc-accent: #4b7dfe;
+	--rc-accent: #8b78f8;
 	--rc-accent-rgb: 75, 125, 254;
-	--rc-accent-text: #4b7dfe;
-	--rc-accent-soft: rgb(75 125 254 / 14%);
-	--rc-ring: #4b7dfe;
+	--rc-accent-text: #8b78f8;
+	--rc-accent-soft: rgb(139 120 248 / 14%);
+	--rc-ring: #8b78f8;
 	--rc-primary: #3d6af0;
 	--rc-primary-foreground: #ffffff;
-	--rc-primary-hover: #4b7dfe;
+	--rc-primary-hover: #8b78f8;
 	--rc-amber: #c27463;
-	--rc-green: #4b7dfe;
+	--rc-green: #8b78f8;
 	--rc-amber-rgb: 194, 116, 99;
 	--rc-amber-text: #c27463;
 	--rc-amber-surface: #241a18;
@@ -539,11 +535,8 @@ body .input-field .input-field__input:is(:focus, :focus-within, :active, :hover)
 .hint-body,
 .color-picker { padding: 8px !important; }
 
-.button-vue { --button-radius: 6px !important; }
+.button-vue { --button-radius: var(--rc-radius) !important; }
 
-/* Buttons. Default (secondary): the control colour in the strong line, the
-   pressed colour under the pointer. Primary: the blue fill (#3566e8) with
-   white text, a step darker (#2f5cd6) under the pointer. No glow. */
 .button-vue {
 	border-radius: var(--rc-radius) !important;
 	font-weight: 500 !important;
@@ -765,32 +758,17 @@ div[class^='_toast_'][class*='_toast_warning_'],
 	isolation: isolate;
 }
 
-/* Over the card, as on every RobinX login (docs/brand.md 뼈대): the
-   service tile (35, the dark tile with the white cloud, the same on both
-   themes) and the name beside it, 14px 700, 11 apart (B-451; the
-   line-drawn wordmark stood alone here). */
 #body-login #header .logo {
-	display: inline-flex !important;
-	align-items: center;
-	gap: 11px;
-	width: auto !important;
+	display: block !important;
+	width: 210px !important;
 	height: 35px !important;
-	padding-left: 46px;
-	margin-bottom: 14px;
-	box-sizing: border-box;
-	background: url('../img/favicon.svg?v=icon-20261123') left center / 35px 35px no-repeat !important;
+	padding: 0;
+	margin: 0 auto 20px;
+	background: var(--rc-logo) center / auto 32px no-repeat !important;
 	filter: none !important;
-	text-indent: 0 !important;
-	overflow: visible !important;
 	font-size: 0;
 }
-
-#body-login #header .logo::after {
-	content: 'RobinCloud';
-	font: 700 14px/1 var(--rc-font);
-	letter-spacing: -0.01em;
-	color: var(--rc-strong);
-}
+#body-login #header .logo::after { content: 'RobinCloud'; font-size: 0; }
 
 /* The card: the card colour, 15px and the card line alone, like the mail
    login (no shadow: on the page colour the line is the edge). The
@@ -916,7 +894,7 @@ div[class^='_toast_'][class*='_toast_warning_'],
 	width: 48px !important;
 	height: 48px !important;
 	margin: 0 auto 16px !important;
-	border-radius: var(--rc-radius-card);
+	border-radius: var(--rc-radius);
 	background-color: var(--rc-muted) !important;
 	background-size: 22px !important;
 	opacity: .7;
@@ -941,21 +919,7 @@ div[class^='_toast_'][class*='_toast_warning_'],
 
 #body-login .body-login-container.update p:last-child { margin: 0 !important; }
 
-#body-login .body-login-container.update .button.primary {
-	display: flex !important;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	height: 36px !important;
-	min-height: 36px !important;
-	margin: 0 !important;
-	padding: 0 16px !important;
-	box-sizing: border-box;
-	border-radius: var(--rc-radius) !important;
-	font-size: 14px !important;
-	font-weight: 500 !important;
-	box-shadow: none;
-}
+#body-login .body-login-container.update .button.primary { margin: 0 !important; }
 
 /* ------------------------------------------------------- logged-in pages:
    no background picture, the canvas (#0b0b0d, light #ffffff) around the
@@ -974,25 +938,15 @@ body:not(#body-login) #header {
 	color: var(--rc-strong) !important;
 }
 
-body:not(#body-login) #header .logo,
-body:not(#body-login) #nextcloud .logo {
-	background-image: url('../img/logo/logo-dark.svg?v=icon-20261123') !important;
-	filter: none !important;
-}
-
+body { --rc-logo: url('../img/logo/logo-dark.svg?v=20261216'); }
 @media (prefers-color-scheme: dark) {
-	body:not(#body-login) #header .logo,
-	body:not(#body-login) #nextcloud .logo { background-image: url('../img/logo/logo.svg?v=icon-20261123') !important; }
+	body:not([data-theme-light]):not([data-theme-light-highcontrast]) {
+		--rc-logo: url('../img/logo/logo.svg?v=20261216');
+	}
 }
-
-body[data-theme-dark]:not(#body-login) #header .logo,
-body[data-theme-dark]:not(#body-login) #nextcloud .logo,
-body[data-theme-dark-highcontrast]:not(#body-login) #header .logo,
-body[data-theme-dark-highcontrast]:not(#body-login) #nextcloud .logo { background-image: url('../img/logo/logo.svg?v=icon-20261123') !important; }
-body[data-theme-light]:not(#body-login) #header .logo,
-body[data-theme-light]:not(#body-login) #nextcloud .logo,
-body[data-theme-light-highcontrast]:not(#body-login) #header .logo,
-body[data-theme-light-highcontrast]:not(#body-login) #nextcloud .logo { background-image: url('../img/logo/logo-dark.svg?v=icon-20261123') !important; }
+body:is([data-theme-dark], [data-theme-dark-highcontrast]) { --rc-logo: url('../img/logo/logo.svg?v=20261216'); }
+body:not(#body-login) #header .logo,
+body:not(#body-login) #nextcloud .logo { background-image: var(--rc-logo) !important; filter: none !important; }
 
 /* the app in one window: the strong line, 14px, no shadow (it is full of lists) */
 body:not(#body-login) #content,
@@ -1051,7 +1005,7 @@ body:not(#body-login) #header .unified-search-input__label { color: inherit !imp
 /* header wordmark at a readable size */
 body:not(#body-login) #header .logo,
 body:not(#body-login) #nextcloud .logo {
-	width: 118px !important;   /* 112 before the name moved 12 off the tile (255:243) */
+	width: 128px !important;
 	background-size: contain !important;
 	background-position: center !important;
 }
@@ -1399,20 +1353,20 @@ a[href^="https://help.nextcloud.com"] { display: none !important; }
 #body-login .guest-box > ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 
 #body-login .guest-box :is(a.button.primary, input[type='submit'].primary),
-#body-login .body-login-container.update .two-factor-primary,
+#body-login .body-login-container.update :is(.button.primary, .two-factor-primary),
 #body-login .two-factor .two-factor-submit {
 	display: flex !important;
 	align-items: center;
 	justify-content: center;
 	width: 100%;
-	height: 36px !important;
-	min-height: 36px !important;
+	height: 44px !important;
+	min-height: 44px !important;
 	margin: 20px 0 0 !important;
 	padding: 0 16px !important;
 	box-sizing: border-box;
 	border: 0 !important;
-	border-radius: var(--rc-radius) !important;
-	background: var(--rc-primary) !important;
+	border-radius: 999px !important;
+	background: var(--rc-lit) !important;
 	color: var(--rc-primary-foreground) !important;
 	font-size: 14px !important;
 	font-weight: 500 !important;
@@ -1421,9 +1375,9 @@ a[href^="https://help.nextcloud.com"] { display: none !important; }
 }
 
 #body-login .guest-box :is(a.button.primary, input[type='submit'].primary):hover,
-#body-login .body-login-container.update .two-factor-primary:hover,
+#body-login .body-login-container.update :is(.button.primary, .two-factor-primary):hover,
 #body-login .two-factor .two-factor-submit:hover {
-	background: var(--rc-primary-hover) !important;
+	background: #fff !important;
 }
 
 #body-login .guest-box .buttons { margin: 0; }
@@ -1958,8 +1912,13 @@ body:not(#body-login) .files-list__thead .files-list__column-sort-button {
 	font-weight: 500 !important;
 }
 
-/* A row under the pointer or open in the details panel: a 6px box, flat. Its own separator goes clear so the line does not
-   bend round the corners; the rows keep display: flex, so the corner clips. */
+/* 파일 선택과 메일 선택은 본문 대비를 유지하고 옆선으로 표시한다. */
+body:not(#body-login) tr.files-list__row:has(input[type="checkbox"]:checked) {
+	background: var(--rc-accent-soft) !important;
+	border-radius: var(--rc-radius);
+	box-shadow: inset 3px 0 var(--rc-accent) !important;
+}
+
 body:not(#body-login) tr.files-list__row:is(:hover, .files-list__row--active, .files-list__row--picked, .files-list__row--dragover) {
 	border-radius: var(--rc-radius);
 	border-bottom-color: transparent !important;
@@ -2489,30 +2448,28 @@ body .checkbox-radio-switch-switch .checkbox-content__icon::after {
 }
 
 body .checkbox-radio-switch-switch.checkbox-radio-switch--checked .checkbox-content__icon { background: var(--rc-switch-on); }
-body .checkbox-radio-switch-switch.checkbox-radio-switch--checked .checkbox-content__icon::after { background: #fff; transform: translateX(12px); }
+body .checkbox-radio-switch-switch.checkbox-radio-switch--checked .checkbox-content__icon::after { background: var(--rc-switch-thumb, #fff); transform: translateX(12px); }
 body .checkbox-radio-switch-switch:hover .checkbox-content__icon,
 body .checkbox-radio-switch-switch:focus-within .checkbox-content__icon { box-shadow: 0 0 0 1px rgba(var(--rc-accent-rgb), 0.22); }
 body .checkbox-radio-switch-switch.checkbox-radio-switch--disabled .checkbox-content__icon { opacity: 0.45; }
-/* what is on glows a little in its own colour, and only that (yoonrobin docs/brand.md V5.1,
-   robin 11-26 glow "B"): an on switch (with the pointing ring when pointed at), the chosen
-   navigation row's icon */
-body .checkbox-radio-switch-switch.checkbox-radio-switch--checked:not(.checkbox-radio-switch--disabled) .checkbox-content__icon { box-shadow: 0 0 12px var(--rc-glow); }
-body .checkbox-radio-switch-switch.checkbox-radio-switch--checked:not(.checkbox-radio-switch--disabled):is(:hover, :focus-within) .checkbox-content__icon { box-shadow: 0 0 0 1px rgba(var(--rc-accent-rgb), 0.22), 0 0 12px var(--rc-glow); }
-body:not(#body-login) :is(.app-navigation-entry.active, .app-navigation-entry--active) .app-navigation-entry-icon { filter: drop-shadow(0 0 5px var(--rc-glow-icon)); }
+body .checkbox-radio-switch-switch:has(input:focus-visible) .checkbox-content__icon {
+	outline: 2px solid var(--rc-ring);
+	outline-offset: 3px;
+}
 
 /* Personal info: someone in no group got "소속 그룹:" with nothing after it (B-464) */
 .details__groups:has(.details__groups-list:empty) { display: none; }
 
 /* ── V3.4 (docs/brand.md "부품 더", 2026-11-20): the shapes of the official menu's dialogs and
    menus, from the documentation site's screenshots. ─────────────────────────────────────── */
-/* Menus: 12 round, 6 inside; rows 32 high and 8 round (44 stays for fingers) */
-.v-popper__inner { border-radius: 12px !important; }
+/* 메뉴는 포인터에서 32px, 터치에서 44px 높이를 유지한다. */
+.v-popper__inner { border-radius: var(--rc-radius-pop) !important; }
 .v-popper--theme-dropdown .v-popper__inner ul,
 .v-popper--theme-nc-popover-9 .v-popper__inner ul { padding: 6px !important; }
 @media (pointer: fine) {
 	.v-popper__inner li.action > :is(.action-button, .action-link, .action-router, .action-radio__label, .action-checkbox__label) {
 		min-height: 32px !important;
-		border-radius: 8px !important;
+		border-radius: var(--rc-radius-row) !important;
 	}
 	.v-popper__inner li.action :is(.action-button__icon, .action-link__icon, .action-router__icon) {
 		min-height: 32px !important;
@@ -2530,7 +2487,7 @@ body:not(#body-login) :is(.app-navigation-entry.active, .app-navigation-entry--a
 /* Dialogs: 14 round; behind them the page goes dark and soft (the one place blur is used); the
    buttons sit at the right, 8 apart, the plain one as text */
 .modal-mask .modal-container,
-.dialog__modal .modal-container { border-radius: 14px !important; }
+.dialog__modal .modal-container { border-radius: var(--rc-radius-win) !important; }
 .modal-mask { background: rgb(0 0 0 / 55%) !important; backdrop-filter: blur(6px); }
 .dialog__actions { gap: 8px !important; justify-content: flex-end !important; }
 .dialog__actions .button-vue:is(.button-vue--tertiary, .button-vue--vue-tertiary, .button-vue--secondary, .button-vue--vue-secondary) {
@@ -2549,12 +2506,6 @@ body:not(#body-login) :is(.app-navigation-entry.active, .app-navigation-entry--a
 	@keyframes rc-menu-up { from { opacity: 0; } }
 	@keyframes rc-menu-left { from { opacity: 0; } }
 	@keyframes rc-menu-right { from { opacity: 0; } }
-}
-
-/* V5 (Recurrence, 2026-11-23): buttons have 7px corners, as that menu's controls do */
-.button-vue,
-#body-login :is(.button-vue, a.button, input[type='submit']) {
-	border-radius: 7px !important;
 }
 
 /* 2026-11-22 review against neverlose.cc (site_gaps_4.md): an unticked box is a grey outline wherever it
@@ -2627,14 +2578,14 @@ body .files-list__row-action-sharing-status:is(:hover, :focus-visible) .files-li
 		--rc-page: #000000; --rc-side: #000000;
 		--rc-background: #000000;
 		--rc-background-rgb: 0, 0, 0;
-		--rc-card: #0e0f12;
-		--rc-card-rgb: 14, 15, 18;
-		--rc-raise: #18191d;
-		--rc-sunk: #222328;
+		--rc-card: #0e0e10;
+		--rc-card-rgb: 14, 14, 16;
+		--rc-raise: #18181b;
+		--rc-sunk: #222226;
 		--rc-switch-off: #000000;
-		--rc-switch-on: #2a6fd6; --rc-glow: rgb(169 192 255 / 45%); --rc-glow-icon: rgb(169 192 255 / 80%);
-		--rc-hover: #222328;
-		--rc-muted: #292b31;
+		--rc-switch-on: #a595f7; --rc-switch-thumb: #0b0c0e; --rc-glow: rgb(165 149 247 / 45%); --rc-glow-icon: rgb(165 149 247 / 80%);
+		--rc-hover: #222226;
+		--rc-muted: #222226; --rc-raised: var(--mc-card);
 		--rc-muted-strong: #26272c;
 		--rc-foreground: #f5f5f7;
 		--rc-foreground-rgb: 245, 245, 247;
@@ -2645,18 +2596,18 @@ body .files-list__row-action-sharing-status:is(:hover, :focus-visible) .files-li
 		--rc-border-window: #34353c;
 		--rc-input: #34353c;
 		--rc-input-hover: #43454e;
-		--rc-accent: #a9c0ff;
+		--rc-accent: #a595f7;
 		--rc-accent-rgb: 169, 192, 255;
-		--rc-accent-text: #a9c0ff;
-		--rc-accent-soft: rgb(169 192 255 / 14%);
-		--rc-ring: #a9c0ff;
-		--rc-primary: #2a6fd6;
-		--rc-primary-hover: #3a86ee;
-		--rc-green: #a9c0ff;
-		--rc-pop: #222328;
-		--rc-pop-rgb: 34, 35, 40;
+		--rc-accent-text: #a595f7;
+		--rc-accent-soft: rgb(165 149 247 / 14%);
+		--rc-ring: #a595f7;
+		--rc-primary: #a595f7; --rc-primary-foreground: #0b0c0e;
+		--rc-primary-hover: #cdc0fb;
+		--rc-green: #a595f7;
+		--rc-pop: #222226;
+		--rc-pop-rgb: 34, 34, 38;
 		--rc-pop-line: #26272c;
-		--rc-pop-hover: #222328;
+		--rc-pop-hover: #222226;
 	}
 }
 
@@ -2666,27 +2617,27 @@ body[data-theme-dark-highcontrast] {
 	--rc-page: #000000; --rc-side: #000000;
 	--rc-background: #000000;
 	--rc-background-rgb: 0, 0, 0;
-	--rc-card: #0e0f12;
-	--rc-card-rgb: 14, 15, 18;
-	--rc-raise: #18191d;
-	--rc-sunk: #222328;
+	--rc-card: #0e0e10;
+	--rc-card-rgb: 14, 14, 16;
+	--rc-raise: #18181b;
+	--rc-sunk: #222226;
 	--rc-switch-off: #000000;
-	--rc-switch-on: #2a6fd6; --rc-glow: rgb(169 192 255 / 45%); --rc-glow-icon: rgb(169 192 255 / 80%);
-	--rc-hover: #222328;
-	--rc-muted: #292b31;
+	--rc-switch-on: #a595f7; --rc-switch-thumb: #0b0c0e; --rc-glow: rgb(165 149 247 / 45%); --rc-glow-icon: rgb(165 149 247 / 80%);
+	--rc-hover: #222226;
+	--rc-muted: #222226; --rc-raised: var(--mc-card);
 	--rc-muted-strong: #26272c;
-	--rc-accent: #a9c0ff;
+	--rc-accent: #a595f7;
 	--rc-accent-rgb: 169, 192, 255;
-	--rc-accent-text: #a9c0ff;
-	--rc-accent-soft: rgb(169 192 255 / 14%);
-	--rc-ring: #a9c0ff;
-	--rc-primary: #2a6fd6;
-	--rc-primary-hover: #3a86ee;
-	--rc-green: #a9c0ff;
-	--rc-pop: #222328;
-	--rc-pop-rgb: 34, 35, 40;
+	--rc-accent-text: #a595f7;
+	--rc-accent-soft: rgb(165 149 247 / 14%);
+	--rc-ring: #a595f7;
+	--rc-primary: #a595f7; --rc-primary-foreground: #0b0c0e;
+	--rc-primary-hover: #cdc0fb;
+	--rc-green: #a595f7;
+	--rc-pop: #222226;
+	--rc-pop-rgb: 34, 34, 38;
 	--rc-pop-line: #26272c;
-	--rc-pop-hover: #222328;
+	--rc-pop-hover: #222226;
 }
 
 body[data-theme-dark] {
@@ -2704,21 +2655,61 @@ body[data-theme-dark] {
 html:has(> body[data-theme-dark]),
 html:has(> body[data-theme-dark-highcontrast]) { background-color: #000000 !important; }
 
-#body-login { --default-clickable-area: 42px; }
+body { --rc-lit: var(--mc-pearl); }
+@media (max-width: 820px) { body { --rc-radius-win: 28px; } }
+
+body:not(#body-login) :is(#app-content, #app-content-vue, main.app-content) {
+	--color-main-background: var(--rc-card) !important;
+	--color-main-background-rgb: var(--rc-card-rgb) !important;
+	background-color: var(--rc-card) !important;
+	border-color: transparent !important;
+	border-radius: var(--rc-radius-win) !important;
+}
+body:not(#body-login) :is(#content, #content-vue) { border-color: transparent !important; }
+body:not(#body-login) .button-vue:is(.button-vue--primary, .button-vue--vue-primary):not(:disabled, [aria-disabled="true"]) {
+	background: var(--rc-lit) !important;
+	color: #0b0c0e !important;
+	border-color: transparent !important;
+	border-radius: 999px !important;
+}
+body:not(#body-login) .button-vue:is(.button-vue--primary, .button-vue--vue-primary):enabled:hover {
+	background: white !important;
+}
+body:not(#body-login) .button-vue:focus-visible {
+	outline: 2px solid var(--rc-ring) !important;
+	outline-offset: 2px;
+}
+#body-login { --default-clickable-area: 44px; --rc-login-border: #859bcf; }
+body .checkbox-radio-switch-checkbox.checkbox-radio-switch--checked .checkbox-marked-icon,
+#body-login .checkbox-radio-switch-checkbox .checkbox-blank-outline-icon {
+	color: var(--rc-accent) !important;
+}
+#body-login .input-field .input-field__input { border-radius: 14px !important; font-size: 16px; }
+body:not(#body-login) :is(.app-navigation-entry.active, .app-navigation-entry--active) {
+	background: var(--rc-lit) !important;
+	border-radius: 999px !important;
+	color: #0b0c0e !important;
+}
+body:not(#body-login) :is(.app-navigation-entry.active, .app-navigation-entry--active) :is(.app-navigation-entry__name, .app-navigation-entry-icon, .app-navigation-entry__link, .app-navigation-entry-link, .material-design-icon) {
+	color: #0b0c0e !important;
+	filter: none;
+}
 #body-login .guest-box:not(footer):not(.wide) { width: min(380px, calc(100vw - 32px)); }
-#body-login :is(.guest-box:not(footer), .setup-form, #guest-content-vue) { border-radius: 32px !important; }
+#body-login :is(.guest-box:not(footer), .body-login-container.update, .setup-form, #guest-content-vue) { border-radius: 32px !important; }
 #body-login :is(.button-vue, a.button, input[type='submit']) { border-radius: 999px !important; }
 @media (prefers-color-scheme: dark) {
-	#body-login:not([data-theme-light]) :is(.guest-box:not(footer), .setup-form, #guest-content-vue) {
-		--rc-card: #0e0f12;
-		--rc-card-rgb: 14, 15, 18;
+	#body-login:not([data-theme-light]) :is(.guest-box:not(footer), .body-login-container.update, .setup-form, #guest-content-vue) {
+		--rc-card: #0e0e10;
+		--rc-card-rgb: 14, 14, 16;
+		--rc-login-border: transparent;
 		border-color: transparent !important;
 		box-shadow: none !important;
 	}
 }
-#body-login:is([data-theme-dark], [data-theme-dark-highcontrast]) :is(.guest-box:not(footer), .setup-form, #guest-content-vue) {
-	--rc-card: #0e0f12;
-	--rc-card-rgb: 14, 15, 18;
+#body-login:is([data-theme-dark], [data-theme-dark-highcontrast]) :is(.guest-box:not(footer), .body-login-container.update, .setup-form, #guest-content-vue) {
+	--rc-card: #0e0e10;
+	--rc-card-rgb: 14, 14, 16;
+	--rc-login-border: transparent;
 	border-color: transparent !important;
 	box-shadow: none !important;
 }
@@ -2727,11 +2718,114 @@ html:has(> body[data-theme-dark-highcontrast]) { background-color: #000000 !impo
 #body-login footer.guest-box { display: none !important; }
 
 @media (max-width: 820px) {
-	#body-login :is(.guest-box:not(footer), .setup-form, #guest-content-vue) { border-radius: 28px !important; }
+	#body-login :is(.guest-box:not(footer), .body-login-container.update, .setup-form, #guest-content-vue) { border-radius: 28px !important; }
 }
 #body-login :is(.button-vue--primary, .button-vue--vue-primary, input[type='submit']):enabled {
-	background: linear-gradient(92deg, #a9c0ff, #fff 82%) !important;
+	background: var(--rc-lit) !important;
 	color: #0b0c0e !important;
-	border-color: transparent !important;
+	border-color: var(--rc-login-border) !important;
 }
 #body-login :is(.button-vue--primary, .button-vue--vue-primary, input[type='submit']):enabled:hover { background: white !important; }
+
+/* Robin Mercury tokens */
+:root {
+  --mc-void: #000000;
+  --mc-sheet: #0e0e10;
+  --mc-card: #18181b;
+  --mc-raised: #222226;
+  --mc-text: #f5f5f7;
+  --mc-muted: #f5f5f7a3;
+  --mc-line: #ffffff14;
+  --mc-ink: #0c0c0d;
+  --mc-deep: #373098;
+  --mc-indigo: #4848c0;
+  --mc-ring: #8b78f8;
+  --mc-accent: #a595f7;
+  --mc-light: #cdc0fb;
+  --mc-up: #3ddc84;
+  --mc-down: #ff5a6a;
+  --mc-bar: linear-gradient(90deg, var(--mc-deep), var(--mc-indigo) 35%, var(--mc-ring) 75%, var(--mc-light));
+  --mc-glow: radial-gradient(50% 100% at 50% 0%, var(--mc-deep), var(--mc-indigo) 25%, var(--mc-accent) 80%, var(--mc-light));
+  --mc-pearl: linear-gradient(0deg,#ffffff40,#ffffffbf), linear-gradient(92deg,var(--mc-accent),#d9d9d900 99.53%),#fff;
+  --mc-gap: 8px;
+  --mc-radius: 32px;
+  --mc-font: "Onest Variable","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
+  --mc-label: 500 15px/1.5 var(--mc-font);
+  --mc-field: 14px;
+  --mc-row: 18px;
+  --mc-panel: 24px;
+  --mc-drawer: 36px;
+  --mc-side: 240px;
+  --mc-head: 56px;
+  --mc-bottom: calc(64px + env(safe-area-inset-bottom));
+  --mc-shadow: 0 18px 56px #000a, 0 0 0 1px var(--mc-line);
+  --mc-ease: cubic-bezier(.23,1,.32,1);
+  --mc-fast: 150ms;
+  --mc-move: 240ms;
+}
+/* End Robin Mercury */
+
+/* Mercury · use Nextcloud's own navigation drawer and split views. */
+body:not(#body-login) {
+  --header-height: var(--mc-head);
+  --rc-ring: var(--mc-ring);
+  --rc-radius-win: var(--mc-radius);
+  --rc-radius-card: var(--mc-panel);
+  --rc-radius: var(--mc-field);
+}
+body:not(#body-login) .app-navigation-entry { min-height: 44px !important; border-radius: 22px !important; }
+body:not(#body-login) .app-navigation-entry :is(.app-navigation-entry-link,.app-navigation-entry-button) {
+  min-height: 44px !important; font: var(--mc-label) !important; letter-spacing: -.02em;
+}
+body:not(#body-login) :is(.app-navigation-entry-wrapper,.app-navigation-caption) { margin-block: 1px !important; }
+body:not(#body-login) .app-content h2 { letter-spacing: -.03em; }
+body:not(#body-login) .modal-mask { backdrop-filter: blur(5px); }
+body:not(#body-login) :is(.popover__wrapper,.v-popper__inner,.menu) { border-radius: var(--mc-panel); }
+#body-login :is(.guest-box:not(footer),.body-login-container.update,#guest-content-vue) { padding-inline: 24px; }
+#body-login :is(.button-vue--primary,.button-vue--vue-primary,input[type=submit],a.button.primary) { border-radius: var(--mc-field) !important; min-height: 48px !important; }
+@media (min-width:1024px) {
+  body:not(#body-login) { --navigation-width: var(--mc-side); }
+  body:not(#body-login) .app-navigation:not(.app-navigation--close) { width: var(--mc-side) !important; flex-basis: var(--mc-side) !important; }
+  body:not(#body-login) :is(#app-content,#app-content-vue,main.app-content) { margin: 0 4px 4px 0; }
+}
+@media (max-width:1023px) {
+  body:not(#body-login) .modal-mask:not(.modal-mask--full-size) .modal-container { border-radius: var(--mc-drawer) !important; }
+  body:not(#body-login) :is(.app-navigation-entry-link,.app-navigation-entry-button) { min-height: 48px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(#body-login) .button-vue:not(:disabled):active { scale: .97; }
+  body:not(#body-login) .app-navigation-entry { transition: color .2s,background-color .2s; }
+  body:not(#body-login) :is(.v-popper__inner,.popover__wrapper) { animation: rc-mercury 200ms var(--mc-ease); }
+}
+@keyframes rc-mercury { from { opacity: 0; translate: 0 -6px; scale: .95; } }
+
+/* Keep the app launcher by the wordmark; the same account and search controls dock below on touch screens. */
+body:not(#body-login) .settings-content .settings-section:not(.settings-section .settings-section) {
+  background: var(--rc-raised, var(--rc-muted)); border: 0 !important; border-radius: var(--mc-panel);
+  margin: 8px 16px; padding: 20px 16px; max-width: calc(100% - 32px);
+}
+@media (max-width:1023px) {
+  body:not(#body-login) .files-list__header-upload-button--narrow {
+    bottom: calc(var(--mc-bottom) + 12px) !important; right: 12px !important;
+  }
+  body:not(#body-login) .files-list__header-upload-button--narrow button {
+    width: 48px !important; height: 48px !important; border-radius: 50% !important;
+  }
+  body:not(#body-login) #header .header-end {
+    position: fixed; inset: auto 0 0; width: 100%; box-sizing: border-box; height: var(--mc-bottom);
+    justify-content: space-evenly; align-items: center; padding: 4px 16px calc(4px + env(safe-area-inset-bottom));
+    background: var(--rc-card); border-top: 1px solid var(--mc-line);
+  }
+  body:not(#body-login) #header .header-end > div:empty { display: none; }
+  body:not(#body-login) :is(#content,#content-vue,.content.app-files,.content.app-settings,main.app-content) {
+    max-height: calc(100dvh - var(--mc-head) - var(--mc-bottom) - 2px) !important;
+  }
+  body:not(#body-login) .header-menu__wrapper {
+    position: fixed !important; inset: auto 8px calc(var(--mc-bottom) + 8px) !important;
+    margin: auto; width: min(480px, calc(100vw - 16px)) !important; max-height: calc(90dvh - var(--mc-bottom));
+    border-radius: var(--mc-drawer) !important;
+  }
+  body:not(#body-login) .settings-content .settings-section:not(.settings-section .settings-section) {
+    margin: 8px; max-width: calc(100% - 16px);
+  }
+}
