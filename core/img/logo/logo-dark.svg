@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 407 63" role="img" aria-label="RobinCloud">
-  <path fill="#8bb9ff" d="M3 53V23a6 6 0 0 1 12 0v3c3-7 8-10 14-10 4 0 7 2 8 5l4 2q1.5 1 0 2l-5 1.5C34 29 32 29 29 29c-9 0-14 5-14 14v10a6 6 0 0 1-12 0Z"/>
-  <path fill="#518bff" d="M3 53c0-4 6-4 10-11q2-3 2 1v10a6 6 0 0 1-12 0Z"/>
-  <circle cx="30" cy="22" r="2.15" fill="#0a173b"/>
-  <g transform="translate(15 0)">
+  <path fill="#588aff" d="M3 53V23a6 6 0 0 1 12 0v30a6 6 0 0 1-12 0Z"/>
+  <path fill="#9cc5ff" d="M3 47C3 29 15 16.5 30 16.5c4 0 7-.6 9-1.4 1.2-.5 2 .1 1.8 1.3C38.7 32 16 22 9.5 45Z"/>
+  <path fill="#78aaff" d="M3 47C6 31 20 29 34.8 27.1q1.2-.2.6 1C31 37 15 30 15 47v6a6 6 0 0 1-12 0Z"/>
+  <g transform="translate(16 0)">
     <g stroke="#14151c" stroke-width="12" fill="none" stroke-linecap="round">
       <circle cx="49" cy="38" r="15.5"/>
       <path d="M81 8v30a15.5 15.5 0 1 0 15.5-15.5C88 22.5 81 29 81 38"/>

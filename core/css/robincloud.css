@@ -938,13 +938,13 @@ body:not(#body-login) #header {
 	color: var(--rc-strong) !important;
 }
 
-body { --rc-logo: url('../img/logo/logo-dark.svg?v=20261216'); }
+body { --rc-logo: url('../img/logo/logo-dark.svg?v=20261216b'); }
 @media (prefers-color-scheme: dark) {
 	body:not([data-theme-light]):not([data-theme-light-highcontrast]) {
-		--rc-logo: url('../img/logo/logo.svg?v=20261216');
+		--rc-logo: url('../img/logo/logo.svg?v=20261216b');
 	}
 }
-body:is([data-theme-dark], [data-theme-dark-highcontrast]) { --rc-logo: url('../img/logo/logo.svg?v=20261216'); }
+body:is([data-theme-dark], [data-theme-dark-highcontrast]) { --rc-logo: url('../img/logo/logo.svg?v=20261216b'); }
 body:not(#body-login) #header .logo,
 body:not(#body-login) #nextcloud .logo { background-image: var(--rc-logo) !important; filter: none !important; }
 
