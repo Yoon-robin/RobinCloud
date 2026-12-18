@@ -2762,6 +2762,9 @@ body:not(#body-login) :is(.app-navigation-entry.active, .app-navigation-entry--a
   --mc-ease: cubic-bezier(.23,1,.32,1);
   --mc-fast: 150ms;
   --mc-move: 240ms;
+  /* the house map (assets/radar.js reads these) */
+  --rr-ground: #000000; --rr-open: #18181b; --rr-in: #373098; --rr-line: #cdc0fb; --rr-shut: #0e0e10;
+  --rr-hatch: #222226; --rr-dots: #3a3a40; --rr-place: #ffffff; --rr-svc: #a595f7; --rr-you: #a595f7;
 }
 /* End Robin Mercury */
 
